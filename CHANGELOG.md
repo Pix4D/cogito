@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased] - YYYY-MM-DD
 
+### Changed
+
+- Update to Go 1.27.5 to address Go stdlib security vulnerabilities.
+
 ## [v0.17.4] - 2026-11-11
 
 ### Changed
