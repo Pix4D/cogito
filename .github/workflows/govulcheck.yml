@@ -25,4 +25,10 @@ jobs:
           # https://github.com/actions/setup-go/blob/main/docs/advanced-usage.md#using-the-go-version-file-input
           go-version-file: go.mod
       - run: |
+          # WARNING: Always run govulncheck with the exact Go version declared in go.mod.
+          # Running with a newer Go binary evaluates stdlib against that newer release
+          # and hides Go standard library CVEs affecting the version in go.mod.
+          # Consequently, when a stdlib vulnerability is reported, resolve it by bumping
+          # the Go patch version in go.mod.
+          export GOTOOLCHAIN="go$(go list -m -f '{{.GoVersion}}')"
           go run golang.org/x/vuln/cmd/govulncheck@latest ./...
